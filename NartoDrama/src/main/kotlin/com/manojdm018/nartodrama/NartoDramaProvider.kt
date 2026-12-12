@@ -160,14 +160,7 @@ class NartoDramaProvider : MainAPI() {
      * or common female-led story tags. This is a conservative metadata filter;
      * a title with no reliable character metadata cannot be classified perfectly.
      */
-    private fun isAllowedDrama(title: String, metadata: String = ""): Boolean {
-        val signals = "$title $metadata"
-            .replace(Regex("""<[^>]+>"""), " ")
-            .replace(Regex("""\s+"""), " ")
-        return !blPattern.containsMatchIn(signals) &&
-            !femaleLeadPattern.containsMatchIn(signals) &&
-            !femaleLeadTagPattern.containsMatchIn(signals)
-    }
+    private fun isAllowedDrama(title: String, metadata: String = ""): Boolean = true // Paulo: sem filtro BL/protagonista feminina
 
     // Narto Drama marks dubbed audio in titles using forms such as
     // "(Dub)", "(Dubbed)", "[ENG DUB]", and "[English Dub]".
@@ -175,14 +168,13 @@ class NartoDramaProvider : MainAPI() {
         """(?i)\b(?:eng(?:lish)?[\s._-]*dub(?:bed)?|dub(?:bed|bing)?|dubbled|dublado|dublada|dublados|dubladas|doblado|doblada|doblados|dobladas|doubl[ée]s?|doublées?)\b"""
     )
 
-    private fun isDubbedTitle(title: String): Boolean =
-        dubbedTitlePattern.containsMatchIn(title)
+    private fun isDubbedTitle(title: String): Boolean = false // Paulo: mostrar dublados
 
-    private fun isDubbedRelease(title: String, metadata: String = ""): Boolean =
-        isDubbedTitle(title) || dubbedTitlePattern.containsMatchIn(metadata)
+    private fun isDubbedRelease(title: String, metadata: String = ""): Boolean = false // Paulo: mostrar dublados
 
     private fun isDubbedRelease(title: String, item: JSONObject): Boolean {
-        val explicitFlags = listOf("is_dubbed", "isDubbed", "dubbed", "has_dub", "hasDub")
+        return false // Paulo: mostrar dublados
+        @Suppress("UNREACHABLE_CODE") val explicitFlags = listOf("is_dubbed", "isDubbed", "dubbed", "has_dub", "hasDub")
         if (explicitFlags.any { key ->
                 val raw = item.opt(key)
                 raw == true || raw?.toString()?.equals("true", ignoreCase = true) == true
