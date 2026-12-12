@@ -1,4 +1,4 @@
-version = 40
+version = 41
 
 dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
