@@ -1,0 +1,20 @@
+[
+    {
+        "fileHash": "sha256-c90f6435cd1ede5d9b943927c009d64eb7c958572567976783a449f6d92f367f",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/pauloa-pro/NartoDrama-CloudStream",
+        "fileSize": 91796,
+        "status": 3,
+        "authors": [
+            "manojdm018"
+        ],
+        "tvTypes": [
+            "TvSeries"
+        ],
+        "version": 42,
+        "internalName": "NartoDrama",
+        "description": "Narto Drama sem filtros - dublados liberados",
+        "url": "https://raw.githubusercontent.com/pauloa-pro/NartoDrama-CloudStream/builds/NartoDrama.cs3",
+        "name": "NartoDrama"
+    }
+]
